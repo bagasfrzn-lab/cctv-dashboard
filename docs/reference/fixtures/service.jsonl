@@ -1,0 +1,8 @@
+{"ts": "2026-12-31 08:59:58", "type": "start", "chat_id": 1001, "threshold": 0.5, "retention_days": 7, "dry_run": false, "capture_mode": "presence"}
+{"ts": "2026-12-31 09:00:00", "type": "presence_on", "visit": 9001, "max_px_h": 120.0}
+{"ts": "2026-12-31 09:00:01", "type": "presence_capture", "visit": 9001, "seq": 1, "px_h": 80.0, "frontal": 0.9, "score": 0.91, "track": 0, "lag_ms": 200}
+{"ts": "2026-12-31 09:00:02", "type": "event_saved", "event": 1, "visit": 9001, "attempt": 1, "src": "presence", "face": true, "match": "Alice", "sim": 0.61}
+{"ts": "2026-12-31 09:00:05", "type": "tg_sent", "event": 1, "message_id": 101, "known": true, "face": true}
+{"ts": "2026-12-31 09:05:03", "type": "confirm_yes", "event": 3, "person_id": 1, "name": "Alice", "face_id": 2, "why": null}
+{"ts": "2026-12-31 09:05:04", "type": "send_suppressed", "event": 4, "visit": 9004, "attempt": 1, "why": "unknown_repeat_wait"}
+{"ts": "2026-12-31 12:10:01", "type": "enrolled", "event": 3, "person_id": 1, "name": "Alice", "category": "keluarga", "face_id": 2, "existing_person": true}
