@@ -1,0 +1,8 @@
+{"type": "popup_notify", "group": "teman", "duration": 30, "code": 200, "ts": "2026-12-31 09:00:00"}
+{"type": "popup_notify", "group": "keluarga", "duration": 30, "code": 200, "ts": "2026-12-31 09:00:03"}
+{"type": "tv_state", "screenOn": true, "dreaming": false, "visible": true, "popup_id": "cctv", "firstFrameMs": 800, "mediaError": null, "popup_age_s": 1, "ts": "2026-12-31 09:00:04"}
+{"type": "popup_cancel", "code": 200, "ts": "2026-12-31 09:00:20"}
+{"type": "tv_state", "screenOn": true, "dreaming": true, "visible": false, "popup_id": "cctv", "firstFrameMs": 800, "mediaError": null, "popup_age_s": 21, "ts": "2026-12-31 09:00:21"}
+{"type": "popup_notify", "group": "tidak_dikenal", "duration": 0, "code": 200, "ts": "2026-12-31 12:05:00"}
+{"type": "tv_state", "screenOn": true, "dreaming": false, "visible": true, "popup_id": "cctv", "firstFrameMs": 900, "mediaError": null, "popup_age_s": 1, "ts": "2026-12-31 12:05:01"}
+{"type": "tv_unreachable", "err": "timeout", "ts": "2026-12-31 12:30:00"}

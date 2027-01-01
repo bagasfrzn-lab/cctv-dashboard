@@ -1,0 +1,8 @@
+{"type": "capture_open", "ok": true, "ts": "2026-12-31 08:59:59"}
+{"type": "visit_start", "visit": 9001, "group": "teman", "ts": "2026-12-31 09:00:00"}
+{"type": "person", "visit": 9001, "group": "teman", "ratio": 0.12, "yolo_s": 0.11, "hits": [{"score": 0.91, "box": [0.55, 0.22, 0.62, 0.55], "in_roi": 0.4, "px_h": 120}], "tv": "on", "actions": ["visit_start", "popup_once:200"], "ts": "2026-12-31 09:00:00"}
+{"type": "group_update", "visit": 9001, "group": "keluarga", "name": "Alice", "src": "match", "actions": ["group:keluarga", "popup_update:200"], "ts": "2026-12-31 09:00:03"}
+{"type": "poll", "visit": 9001, "present": false, "empty": 1, "ts": "2026-12-31 09:00:12"}
+{"type": "poll", "visit": 9001, "present": false, "empty": 2, "ts": "2026-12-31 09:00:20"}
+{"type": "visit_end", "visit": 9001, "group": "keluarga", "duration_s": 20, "reason": "still_timeout", "ts": "2026-12-31 09:20:20"}
+{"type": "motion_no_person", "ratio": 0.002, "yolo_s": 0.10, "n_persons": 0, "ts": "2026-12-31 09:20:30"}
