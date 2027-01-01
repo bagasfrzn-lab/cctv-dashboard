@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/assets/logo.png" width="120" alt="Logo CCTV Dashboard"></p>
+
 # CCTV Dashboard & Notification Pipeline
 
 [![CI](https://github.com/bagasfrzn-lab/cctv-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/bagasfrzn-lab/cctv-dashboard/actions/workflows/ci.yml)
@@ -49,7 +51,9 @@ git clone https://github.com/bagasfrzn-lab/cctv-dashboard.git /opt/cctv/cctv-das
 python3 -m venv /opt/cctv/cctv-dash-venv
 /opt/cctv/cctv-dash-venv/bin/pip install -r /opt/cctv/cctv-dashboard/src/backend/requirements.txt
 cp /opt/cctv/cctv-dashboard/config/examples/auth.env.example /opt/cctv/.config/cctv-dash/auth.env
-# generate hash/secret with: python -m app.auth hash-password | generate-secret
+# buat hash dan secret dengan dua perintah terpisah:
+#   python -m app.auth hash-password
+#   python -m app.auth generate-secret
 # edit paths/URLs in config/examples/site.example.json → /opt/cctv/.config/cctv/site.json
 cd /opt/cctv/cctv-dashboard/src/backend
 /opt/cctv/cctv-dash-venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8787
