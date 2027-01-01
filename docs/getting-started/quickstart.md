@@ -1,5 +1,7 @@
 # Quick start
 
+**Language:** English | [Bahasa Indonesia](quickstart.id.md)
+
 This repository has two independent parts:
 
 - **Dashboard** (`src/backend` + `src/frontend`) — FastAPI + vanilla JS, needs
