@@ -6,6 +6,20 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+### Added
+- Brand assets in `docs/assets/`: `logo.svg`, `logo.png` (512×512), and
+  `social-preview.png` (1280×640). Logo displayed in `README.md` and
+  `README.id.md`.
+
+### Fixed
+- Clarified README quickstart auth command guidance as two separate commands
+  (`python -m app.auth hash-password` and `python -m app.auth generate-secret`)
+  instead of a pipe in both `README.md` and `README.id.md`.
+
+### Removed
+- Removed empty `exports/.gitkeep` placeholder directory.
+
 ## [1.0.1] - 2027-01-01
 ### Added
 - Bilingual documentation (EN/ID): Indonesian translations of `README.id.md`
