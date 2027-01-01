@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360">
+<rect width="960" height="360" fill="#0f172a"/>
+<g font-family="Arial, sans-serif" font-size="14" fill="#e2e8f0" text-anchor="middle">
+<rect x="20" y="140" width="150" height="70" rx="10" fill="#1d4ed8"/><text x="95" y="170">RTSP / ONVIF</text><text x="95" y="190">Camera</text>
+<rect x="230" y="140" width="150" height="70" rx="10" fill="#0f766e"/><text x="305" y="170">go2rtc</text><text x="305" y="190">relay / RTSP</text>
+<rect x="440" y="60" width="180" height="70" rx="10" fill="#7c3aed"/><text x="530" y="90">Motion + face pipeline</text><text x="530" y="110">motion.py / face.py / bot.py</text>
+<rect x="440" y="220" width="180" height="70" rx="10" fill="#b45309"/><text x="530" y="250">SQLite gallery</text><text x="530" y="270">events · people · strangers</text>
+<rect x="690" y="60" width="240" height="70" rx="10" fill="#be123c"/><text x="810" y="90">PiPup targets</text><text x="810" y="110">TV / Android tablet (LAN + Tailscale)</text>
+<rect x="690" y="220" width="240" height="70" rx="10" fill="#065f46"/><text x="810" y="250">FastAPI dashboard</text><text x="810" y="270">browser EN/ID · guarded writes</text>
+<g stroke="#94a3b8" stroke-width="2" fill="none"><path d="M170 175 H230"/><path d="M380 160 H410 V95 H440"/><path d="M380 190 H410 V255 H440"/><path d="M530 130 V220"/><path d="M620 95 H690"/><path d="M620 255 H690"/><path d="M810 130 V220"/></g>
+</g></svg>

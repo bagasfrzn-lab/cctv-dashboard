@@ -1,0 +1,4 @@
+ts,cpu_pct,load1,mem_used_pct,mem_avail_mb,motion_rss_mb,go2rtc_rss_mb,tv,frames,motion_hits,yolo_calls,persons,popups,skipped_off,visits
+2026-12-31 09:00:00,12.5,0.8,25.0,8500,224,25,on,100,2,1,1,1,0,1
+2026-12-31 09:30:00,10.0,0.7,25.2,8480,225,25,dream,200,3,2,2,2,0,1
+2026-12-31 12:00:00,11.0,0.75,25.5,8460,226,25,on,300,4,3,3,4,0,2

@@ -1,0 +1,21 @@
+[Unit]
+Description=Camera CCTV -> Telegram (face match + enroll, bot @example_cctv_bot)
+After=network-online.target cctv-go2rtc.service
+Wants=cctv-go2rtc.service cctv-motion.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cctv/cctv-bot
+EnvironmentFile=/opt/cctv/.config/cctv-bot/telegram.env
+# capture mode: presence (dynamic scanning, default) | window (old timed-window flow, rollback)
+Environment=CCTV_CAPTURE_MODE=presence
+ExecStart=/opt/cctv/cctv-motion/venv/bin/python -u /opt/cctv/cctv-bot/bot.py
+Restart=on-failure
+RestartSec=5
+MemoryMax=512M
+CPUQuota=100%
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

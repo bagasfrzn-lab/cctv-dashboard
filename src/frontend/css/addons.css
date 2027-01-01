@@ -1,0 +1,883 @@
+/* CCTV Dashboard — Phase 2D Add-ons & TV Popup Stylesheet
+ * Dark-first responsive layout (desktop 1440px & mobile 390px).
+ * Zero external assets or fonts.
+ */
+
+.addon-page {
+  gap: 18px;
+}
+
+.addon-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Preview controls & 16:9 dark TV mock screen */
+.addon-preview-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.addon-tv-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  border: 2px solid #2b3a55;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(30, 41, 59, 0.85), rgba(5, 8, 15, 0.98)),
+    #05080f;
+  overflow: hidden;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65);
+}
+
+.addon-tv-screen-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.25);
+  pointer-events: none;
+  user-select: none;
+}
+
+.addon-tv-screen-readout {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 11px;
+  color: rgba(203, 213, 225, 0.65);
+  background: rgba(11, 15, 23, 0.6);
+  padding: 2px 7px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.addon-tv-overlay {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  height: auto;
+  overflow: hidden;
+  transition: all 0.16s ease;
+}
+
+.addon-tv-overlay.is-muted {
+  border-style: dashed;
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+.addon-tv-overlay-media {
+  position: relative;
+  width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(148, 163, 184, 0.06) 0,
+      rgba(148, 163, 184, 0.06) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.06) 0,
+      rgba(148, 163, 184, 0.06) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(135deg, #0b1220 0%, #172033 50%, #090e1a 100%);
+  overflow: hidden;
+}
+
+.addon-tv-overlay-media-label {
+  font-size: 10px;
+  line-height: 1.2;
+  color: rgba(203, 213, 225, 0.72);
+  background: rgba(5, 8, 15, 0.55);
+  padding: 2px 6px;
+  border-radius: 4px;
+  pointer-events: none;
+  user-select: none;
+  text-align: center;
+}
+
+.addon-tv-overlay-header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 8px;
+  min-width: 0;
+}
+
+.addon-tv-overlay-title {
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.addon-tv-overlay-msg {
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.addon-tv-overlay-muted-tag {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 2;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fcd34d;
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  pointer-events: none;
+}
+
+/* PiPup position enum: 0 top-right, 1 top-left, 2 bottom-right, 3 bottom-left, 4 center */
+.addon-pos-0 {
+  top: 12px;
+  right: 12px;
+}
+
+.addon-pos-1 {
+  top: 12px;
+  left: 12px;
+}
+
+.addon-pos-2 {
+  bottom: 12px;
+  right: 12px;
+}
+
+.addon-pos-3 {
+  bottom: 12px;
+  left: 12px;
+}
+
+.addon-pos-4 {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Payload preview collapsible panel */
+.addon-payload-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-payload-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.addon-payload-pre {
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: #070b12;
+  border: 1px solid var(--border-subtle);
+  color: var(--info-text);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  max-height: 300px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Form grids */
+.addon-form-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.addon-form-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.addon-form-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.addon-form-grid-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.addon-field-error {
+  font-size: 12px;
+  color: var(--danger-text);
+  margin-top: 2px;
+}
+
+/* Range slider */
+.addon-range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+}
+
+.addon-range {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.addon-range-value {
+  min-width: 38px;
+  text-align: right;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+/* Color input + swatch */
+.addon-color-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.addon-color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.addon-swatch-empty {
+  background:
+    linear-gradient(135deg, transparent 45%, rgba(239, 68, 68, 0.55) 45%, rgba(239, 68, 68, 0.55) 55%, transparent 55%),
+    var(--surface-muted);
+}
+
+/* Accessible toggle switch */
+.addon-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.addon-toggle-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.addon-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.addon-switch.is-disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.addon-switch-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.addon-switch-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+  transition: background 0.15s ease, border-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.addon-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.addon-switch-input:checked + .addon-switch-track {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.addon-switch-input:checked + .addon-switch-track::after {
+  transform: translateX(16px);
+  background: var(--accent-text);
+}
+
+.addon-switch-input:focus-visible + .addon-switch-track {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.addon-switch-state {
+  min-width: 32px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Groups cards */
+.addon-groups-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.addon-group-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.addon-audit-body {
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .addon-form-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .addon-form-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .addon-preview-controls,
+  .addon-form-grid-2,
+  .addon-form-grid-3,
+  .addon-form-grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addon-header-actions {
+    width: 100%;
+  }
+
+  .addon-header-actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  .addon-tv-overlay {
+    max-width: calc(100% - 16px);
+    max-height: calc(100% - 16px);
+  }
+
+  .addon-pos-0 {
+    top: 8px;
+    right: 8px;
+  }
+
+  .addon-pos-1 {
+    top: 8px;
+    left: 8px;
+  }
+
+  .addon-pos-2 {
+    bottom: 8px;
+    right: 8px;
+  }
+
+  .addon-pos-3 {
+    bottom: 8px;
+    left: 8px;
+  }
+}
+
+/* ==========================================================================
+ * Phase 3A — TV Popup health card strip (T25)
+ * ========================================================================== */
+
+.addon-health-card {
+  gap: 8px;
+}
+
+.addon-health-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addon-health-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.addon-health-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-left: auto;
+}
+
+.addon-health-kv {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.addon-health-error {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--danger-text);
+  font-size: 12.5px;
+}
+
+.addon-health-error-msg {
+  word-break: break-word;
+}
+
+@media (max-width: 640px) {
+  .addon-health-meta {
+    margin-left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* ==========================================================================
+ * Phase 8 — Popup Targets Overview, Subpage, Probe & Add-Target Wizard (T47)
+ * ========================================================================== */
+
+.addon-targets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.addon-target-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-target-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.addon-target-card-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.addon-target-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.addon-target-card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.addon-target-url-summary {
+  word-break: break-all;
+}
+
+.addon-target-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Target subpage */
+.addon-subpage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.addon-target-health-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-subpage-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.addon-subpage-tab.is-active {
+  font-weight: 700;
+}
+
+/* Candidates editor */
+.addon-candidate-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-candidate-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Probe renderer */
+.addon-probe-result {
+  gap: 12px;
+}
+
+.addon-probe-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.addon-probe-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-probe-section-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.addon-probe-deps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.addon-probe-dep-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.addon-probe-dep-detail {
+  margin-left: auto;
+  word-break: break-word;
+}
+
+.addon-probe-candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addon-probe-cand-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.35);
+  border: 1px solid var(--border-subtle);
+}
+
+.addon-probe-cand-row.is-selected {
+  border-color: var(--ok, #22c55e);
+}
+
+.addon-probe-cand-urls {
+  word-break: break-all;
+}
+
+.addon-probe-perms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.addon-probe-perm-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.addon-probe-kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+}
+
+.addon-probe-kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border-subtle);
+}
+
+.addon-probe-kv-val {
+  text-align: right;
+  word-break: break-word;
+}
+
+/* Add-target wizard modal */
+.addon-wizard-modal {
+  max-width: 780px;
+  width: calc(100% - 24px);
+}
+
+.addon-wizard-body {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.addon-wizard-probe-area {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.addon-wizard-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 960px) {
+  .addon-targets-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addon-probe-perms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .addon-probe-perms,
+  .addon-probe-kv-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addon-probe-dep-detail {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .addon-target-card-actions .btn,
+  .addon-wizard-footer .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+}
+
+/* ==========================================================================
+ * Phase 8 — Per-target appearance overrides & target-aware preview (T48)
+ * ========================================================================== */
+
+.addon-preview-controls-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.addon-appearance-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.addon-appearance-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.addon-appearance-mode-btn.is-active {
+  font-weight: 700;
+}
+
+.addon-override-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+.addon-override-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.addon-override-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.addon-override-field-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.addon-override-reset-btn {
+  padding: 1px 6px;
+  font-size: 11px;
+  min-height: 22px;
+  line-height: 1.2;
+}
+
+.addon-override-field.is-overridden > .input,
+.addon-override-field.is-overridden > .select,
+.addon-override-field.is-overridden .addon-color-wrap > .input {
+  border-color: var(--accent);
+}
+
+.addon-override-group-card.is-overridden {
+  border-color: var(--accent);
+}
+
+.addon-target-preview-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface-muted);
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 960px) {
+  .addon-preview-controls-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .addon-preview-controls-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .addon-appearance-mode-bar .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+}

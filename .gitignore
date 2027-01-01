@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+# Runtime data / secrets
+.env
+.env.*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.jsonl
+backups/
+captures/
+exports/*
+!exports/.gitkeep
+*.pem
+*.key
+*.apk
+# OS/editor
+.DS_Store
+.idea/
+.vscode/

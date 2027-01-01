@@ -1,0 +1,6 @@
+[Unit]
+Description=Camera camera bitrate guard (keep main BitrateLimit 4096 via ONVIF)
+
+[Service]
+Type=oneshot
+ExecStart=/opt/cctv/cctv-motion/venv/bin/python /opt/cctv/cctv-motion/onvif_bitrate_guard.py

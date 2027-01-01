@@ -1,0 +1,14 @@
+[Unit]
+Description=Camera CCTV person-in-zone detector (YOLO26n -> PiPup on Android TV TV)
+After=network-online.target cctv-go2rtc.service
+Wants=cctv-go2rtc.service
+
+[Service]
+Environment="OPENCV_FFMPEG_CAPTURE_OPTIONS=rtsp_transport;tcp|fflags;nobuffer|flags;low_delay"
+WorkingDirectory=/opt/cctv/cctv-motion
+ExecStart=/opt/cctv/cctv-motion/venv/bin/python /opt/cctv/cctv-motion/motion.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

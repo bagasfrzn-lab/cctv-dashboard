@@ -1,0 +1,14 @@
+{
+  "app": "PiPup",
+  "version": "1.4.0",
+  "name": "Smart TV",
+  "visible": false,
+  "screenOn": true,
+  "dreaming": true,
+  "popupsShown": 129,
+  "uptime": 104703,
+  "device": {"model": "Smart TV", "manufacturer": "Android TV", "android": "11"},
+  "popups": [],
+  "lastPopup": {"id": "cctv", "duration": 30, "firstFrameMs": 900, "mediaError": null, "secondsAgo": 170},
+  "power": {"canWake": true, "canSleep": false}
+}

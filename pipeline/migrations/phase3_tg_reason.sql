@@ -1,0 +1,28 @@
+-- Phase 3A migration (P2): add nullable `tg_reason` column to `events`.
+-- Applied by Hermes on cctv-host ONLY after backing up `gallery.sqlite`.
+-- Coding workers must never apply this to any live database.
+--
+-- Recommended idempotent apply procedure (run on cctv-host by Hermes):
+--   1. Back up the live DB:
+--        cp -a /opt/cctv/cctv-bot/data/gallery.sqlite \
+--              /opt/cctv/cctv-bot/data/gallery.sqlite.bak-phase3-tg-reason
+--   2. Check whether `tg_reason` already exists before executing this file:
+--        python3 - <<'PY'
+--        import pathlib, sqlite3
+--        db_path = "/opt/cctv/cctv-bot/data/gallery.sqlite"
+--        sql = pathlib.Path("pipeline/migrations/phase3_tg_reason.sql").read_text()
+--        conn = sqlite3.connect(db_path)
+--        cols = [r[1] for r in conn.execute("PRAGMA table_info(events)").fetchall()]
+--        if "tg_reason" not in cols:
+--            conn.executescript(sql)
+--            conn.commit()
+--        conn.close()
+--        PY
+--
+-- Note: SQLite does not support `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`.
+-- Re-running the raw ALTER TABLE directly on an already-migrated DB will fail
+-- with "duplicate column name: tg_reason"; use the check above for idempotent runs.
+-- `pipeline/bot.py` also checks `PRAGMA table_info(events)` so it remains safe
+-- if deployed before this migration is applied.
+
+ALTER TABLE events ADD COLUMN tg_reason TEXT;

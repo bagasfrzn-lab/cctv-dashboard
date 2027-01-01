@@ -1,0 +1,7 @@
+[Unit]
+Description=PiPup overlay watchdog (optional)
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/opt/cctv/.config/cctv-dash/cctv-dash.env
+ExecStart=/opt/cctv/cctv-motion/venv/bin/python /opt/cctv/cctv-motion/pipup_guard.py

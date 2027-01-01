@@ -1,0 +1,17 @@
+[Unit]
+Description=CCTV Dashboard (FastAPI + static UI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cctv/cctv-dashboard/src/backend
+EnvironmentFile=/opt/cctv/.config/cctv-dash/cctv-dash.env
+EnvironmentFile=/opt/cctv/.config/cctv-dash/auth.env
+ExecStart=/opt/cctv/cctv-dash-venv/bin/uvicorn app.main:app --host ${CCTV_DASH_HOST} --port ${CCTV_DASH_PORT}
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,17 @@
+{
+  "ts": "2026-12-31 12:30:00",
+  "pid": 12345,
+  "rss_mb": 398.6,
+  "queue": 0,
+  "last_event_at": "2026-12-31 12:10:01",
+  "live_frames": 12137,
+  "live_age_s": 0,
+  "poll_age_s": 16,
+  "events": 4,
+  "pending": 0,
+  "persons": 2,
+  "faces": 3,
+  "dry_run": false,
+  "mode": "presence",
+  "presence": 0
+}

@@ -1,0 +1,16 @@
+[Unit]
+Description=CCTV face/Telegram bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/cctv/cctv-bot
+EnvironmentFile=/opt/cctv/.config/cctv/telegram.env
+ExecStart=/opt/cctv/cctv-motion/venv/bin/python -u /opt/cctv/cctv-bot/bot.py
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target

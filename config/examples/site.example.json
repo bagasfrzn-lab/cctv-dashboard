@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "site": {
+    "name": "Example Homelab",
+    "subtitle_en": "Garage · Local",
+    "subtitle_id": "Garasi · Lokal",
+    "timezone": "Asia/Jakarta",
+    "utc_offset_hours": 7,
+    "language": "en"
+  },
+  "urls": {
+    "motion": "http://192.0.2.13:8099",
+    "snapshot": "http://192.0.2.13:8099/poster.jpg",
+    "go2rtc": "http://192.0.2.13:1984",
+    "pipup": "http://192.0.2.31:7979",
+    "camera_onvif": "http://192.0.2.41:8000/onvif/",
+    "camera_host": "192.0.2.41",
+    "camera_rtsp_port": 8554
+  },
+  "telegram": {"chat_id": 0},
+  "paths": {
+    "config_dir": "/opt/cctv/.config/cctv",
+    "bot_base": "/opt/cctv/cctv-bot",
+    "motion_base": "/opt/cctv/cctv-motion"
+  }
+}

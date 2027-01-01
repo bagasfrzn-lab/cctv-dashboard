@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "updated_at": null,
+  "enabled": true,
+  "provider": {"type": "pipup", "base_url": "http://192.0.2.31:7979"},
+  "layout": {
+    "position": 0, "opacity": 0.9, "padding": 0, "animation": "slide_right",
+    "cornerRadius": 12, "width": 320, "height": 180, "duration_s": 30,
+    "titleSize": 11, "messageSize": 0,
+    "titleColor": "#FFFFFF", "messageColor": "#FFFFFF",
+    "backgroundColor": "#000000", "dismiss_screensaver": true
+  },
+  "groups": {
+    "keluarga": {"enabled": true, "mode": "once", "duration_s": 30, "title_en": "Family detected", "title_id": "Keluarga terdeteksi", "message_en": "", "message_id": ""},
+    "teman": {"enabled": true, "mode": "once", "duration_s": 30, "title_en": "Visitor detected", "title_id": "Tamu terdeteksi", "message_en": "", "message_id": ""},
+    "service": {"enabled": true, "mode": "once", "duration_s": 30, "title_en": "Service detected", "title_id": "Petugas terdeteksi", "message_en": "", "message_id": ""},
+    "tidak_dikenal": {"enabled": true, "mode": "persist", "duration_s": 0, "title_en": "Unknown person", "title_id": "Orang tidak dikenal", "message_en": "", "message_id": ""},
+    "pengawasan": {"enabled": true, "mode": "persist", "duration_s": 0, "title_en": "Monitored person", "title_id": "Orang pengawasan", "message_en": "", "message_id": ""},
+    "diabaikan": {"enabled": false, "mode": "none", "duration_s": 0, "title_en": "Ignored", "title_id": "Diabaikan", "message_en": "", "message_id": ""}
+  },
+  "targets": [
+    {"id": "tv", "name": "TV", "kind": "pipup", "enabled": true, "allow_dreaming": true, "wake_when_off": false, "timeout_s": 2.0, "adb_serial": null, "appearance": null, "candidates": [{"url": "http://192.0.2.31:7979", "media_base": "http://192.0.2.13:8099"}]},
+    {"id": "tablet", "name": "Android Tablet", "kind": "pipup", "enabled": true, "allow_dreaming": false, "wake_when_off": false, "timeout_s": 1.5, "adb_serial": null, "appearance": null, "candidates": [{"url": "http://192.0.2.23:7979", "media_base": "http://192.0.2.13:8099"}, {"url": "http://100.64.0.23:7979", "media_base": "http://100.64.0.13:8099"}]}
+  ]
+}
