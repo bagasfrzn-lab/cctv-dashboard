@@ -59,3 +59,6 @@ Android hides application overlays while the lock screen (keyguard) is shown.
 until the device is unlocked. Keep `wake_when_off: false` if locked devices must
 receive no popups; unlock/trusted-device/lock-screen activity designs are
 deployment-specific.
+
+For bilingual (EN/ID) popup title/message templates and Telegram examples, see
+[notifications-bilingual.md](notifications-bilingual.md).

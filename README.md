@@ -3,6 +3,8 @@
 [![CI](https://github.com/bagasfrzn-lab/cctv-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/bagasfrzn-lab/cctv-dashboard/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+**Language:** English | [Bahasa Indonesia](README.id.md)
+
 Self-hosted CCTV dashboard, face/event pipeline and popup notification relay.
 It turns a local RTSP camera into a private, LAN-first monitoring stack with a
 bilingual (EN/ID) web dashboard, Telegram alerts, and PiPup popups on Android
@@ -25,6 +27,17 @@ public ingress required.
   boundaries documented in [Architecture](docs/architecture/overview.md).
 - **No Docker / No Node runtime** — FastAPI + vanilla JS frontend; Python 3.12+
   for backend, Python 3.10+ for the pipeline.
+
+## Screenshots
+
+> Synthetic demo data — sanitized example site with no real camera feeds or personal data.
+
+- **Dashboard overview** — live view, recent detections, and service status.
+  ![Dashboard overview (Synthetic demo data)](docs/assets/screenshots/dashboard-overview.png)
+- **Events & gallery** — detection timeline, known people, and stranger review.
+  ![Events and gallery (Synthetic demo data)](docs/assets/screenshots/dashboard-events.png)
+- **Popup targets** — multi-target PiPup delivery, device probe, and appearance overrides.
+  ![Popup targets (Synthetic demo data)](docs/assets/screenshots/dashboard-popup.png)
 
 ## Quick start (dashboard only)
 
