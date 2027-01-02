@@ -5,6 +5,13 @@ All notable changes to this project are documented here. Format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Fixed
+- Prevented `keluarga` visits from being downgraded to `teman`/`service` by
+  subsequent motion detections or lower-priority known matches in
+  `pipeline/motion.py` (`PRIORITY` now orders `service < teman < keluarga`,
+  and `VisitTracker.on_detection` preserves `known=True` visit groups).
+  Explicit admin downgrades to `tidak_dikenal` (`src="match"`,
+  `fallback=False`) and unknown alerts continue to work.
 
 ## [1.0.2] - 2027-01-01
 ### Added

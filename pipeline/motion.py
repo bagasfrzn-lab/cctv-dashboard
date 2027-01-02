@@ -251,7 +251,7 @@ PERSIST_EMPTY_STOP = 2            # empty polls before cancel
 QUIET_HOURS = (21, 7)             # 21:00-07:00 WIB, for non-security groups
 QUIET_GROUPS = {"keluarga", "teman", "service"}
 DEFAULT_GROUP = "teman"           # interim until recognition exists
-PRIORITY = ["diabaikan", "keluarga", "teman", "service", "tidak_dikenal", "pengawasan"]
+PRIORITY = ["diabaikan", "service", "teman", "keluarga", "tidak_dikenal", "pengawasan"]
 
 GROUPS = {
     "keluarga":      {"popup": True,  "mode": "once",    "duration": 30, "title": "Family detected"},
@@ -908,8 +908,9 @@ class VisitTracker:
             actions.append("visit_start")
             log_event({"type": "visit_start", "visit": vid, "group": group})
         else:
-            # upgrade group only to a more important one
-            if PRIORITY.index(group) > PRIORITY.index(self.visit["group"]):
+            # never overwrite a bot-matched known visit's group from coarse motion detections;
+            # non-known visits keep upgrading to a more important group
+            if not self.visit.get("known") and PRIORITY.index(group) > PRIORITY.index(self.visit["group"]):
                 self.visit["group"] = group
 
         v = self.visit
@@ -1028,6 +1029,9 @@ class VisitTracker:
         # --- known match clears an active unknown alert ---
         if src == "match" and group in KNOWN_GROUPS and v.get("alert"):
             v["alert"] = False
+            cur_known = v.get("bot_group") or v["group"]
+            if cur_known in KNOWN_GROUPS and PRIORITY.index(group) < PRIORITY.index(cur_known):
+                return ["alert_clear"] + self._apply_group_change(now)
             v["bot_group"] = group
             v["bot_name"] = name
             v["bot_src"] = src
