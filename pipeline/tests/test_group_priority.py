@@ -117,3 +117,31 @@ def test_priority_order_known_groups(motion_mod) -> None:
     assert p.index("keluarga") > p.index("teman") > p.index("service")
     assert p.index("tidak_dikenal") > p.index("keluarga")
     assert p.index("pengawasan") > p.index("tidak_dikenal")
+
+
+def test_lower_priority_match_clears_alert_without_downgrading_keluarga(motion_mod, monkeypatch, tmp_path) -> None:
+    _, popups, _ = _setup_motion_hooks(motion_mod, monkeypatch, tmp_path)
+    tracker = motion_mod.VisitTracker()
+    t0 = 1_800_000_400.0
+
+    tracker.on_detection(t0, "teman", can_show=True)
+    tracker.set_bot_group(t0 + 1, "keluarga", "Ahlan", "match", False)
+    assert tracker.visit["group"] == "keluarga"
+    assert tracker.visit["bot_group"] == "keluarga"
+    assert tracker.visit["bot_name"] == "Ahlan"
+
+    # Unknown alert sets v["alert"] = True while preserving keluarga.
+    acts_alert = tracker.set_bot_group(t0 + 2, "tidak_dikenal", None, "unknown", False)
+    assert "popup_alert:200" in acts_alert
+    assert tracker.visit["alert"] is True
+
+    # Lower-priority known match clears the alert and restores keluarga popup
+    # without downgrading group, bot_group, or bot_name.
+    acts_clear = tracker.set_bot_group(t0 + 3, "teman", "Visitor", "match", False)
+    assert "alert_clear" in acts_clear
+    assert "group:teman" not in acts_clear
+    assert tracker.visit["alert"] is False
+    assert tracker.visit["group"] == "keluarga"
+    assert tracker.visit["bot_group"] == "keluarga"
+    assert tracker.visit["bot_name"] == "Ahlan"
+    assert popups[-1] == ("keluarga", 30)

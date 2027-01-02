@@ -1029,6 +1029,9 @@ class VisitTracker:
         # --- known match clears an active unknown alert ---
         if src == "match" and group in KNOWN_GROUPS and v.get("alert"):
             v["alert"] = False
+            cur_known = v.get("bot_group") or v["group"]
+            if cur_known in KNOWN_GROUPS and PRIORITY.index(group) < PRIORITY.index(cur_known):
+                return ["alert_clear"] + self._apply_group_change(now)
             v["bot_group"] = group
             v["bot_name"] = name
             v["bot_src"] = src
