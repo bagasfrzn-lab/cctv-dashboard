@@ -5,6 +5,8 @@ All notable changes to this project are documented here. Format follows
 [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [1.0.3] - 2027-01-02
 ### Fixed
 - Prevented `keluarga` visits from being downgraded to `teman`/`service` by
   subsequent motion detections or lower-priority known matches in
